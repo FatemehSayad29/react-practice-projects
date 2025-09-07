@@ -1,0 +1,45 @@
+/* eslint-disable react/prop-types */
+import { useState } from "react";
+import Button from "./Button";
+
+export default function FormAddFriend({ onAddFriend }) {
+  const [name, setName] = useState("");
+  const [image, setImage] = useState("https://i.pravatar.cc/48");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    if (!name || !image) return;
+
+    const id = crypto.randomUUID();
+    const newFriend = { id, name, image: `${image}?=${id}`, balance: 0 };
+
+    onAddFriend(newFriend);
+
+    setName("");
+    setImage('https://i.pravatar.cc/48"');
+  }
+
+  return (
+    <form
+      className="grid bg-amber-100 w-lg gap-3 p-4 rounded-lg" 
+      onSubmit={handleSubmit}
+    >
+      <label className="font-mono">👫 Friend name</label>
+      <input
+        type="text"
+        className="bg-white rounded-lg py-1 px-2 w-full"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <label className="font-mono">🌄 Image URL</label>
+      <input
+        type="text"
+        className="bg-white rounded-lg py-1 px-2 w-full"
+        value={image}
+        onChange={(e) => setImage(e.target.value)}
+      />
+      <Button>Add</Button>
+    </form>
+  );
+}
